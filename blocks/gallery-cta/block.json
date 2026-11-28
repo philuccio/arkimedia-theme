@@ -17,8 +17,8 @@
         "ctaUrl":      { "type": "string", "default": "#contatti" },
         "bgColor":     { "type": "string", "default": "#0a0a0a" },
         "textColor":   { "type": "string", "default": "#ffffff" },
-        "accentColor": { "type": "string", "default": "#e94560" },
-        "dividerColor":{ "type": "string", "default": "#e94560" },
+        "accentColor": { "type": "string", "default": "var(--color-accent)" },
+        "dividerColor":{ "type": "string", "default": "var(--color-accent)" },
         "images": {
             "type": "array",
             "default": [

@@ -6,7 +6,7 @@ import {
     __experimentalToggleGroupControl as ToggleGroupControl,
     __experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components'
-import { ArkColorPicker as ColorPicker } from '../_shared/color'
+import { ArkColorPicker as ColorPicker, resolveColor } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import { useState, useEffect, useCallback, useRef } from '@wordpress/element'
 import metadata from './block.json'
@@ -253,7 +253,7 @@ registerBlockType( metadata.name, {
                                     padding:      '4px 10px',
                                     fontSize:     '11px',
                                     fontWeight:   index === i ? 700 : 400,
-                                    background:   index === i ? '#1a1a2e' : '#f0f0f0',
+                                    background:   index === i ? resolveColor( 'var(--color-primary)' ) : '#f0f0f0',
                                     color:        index === i ? '#fff' : '#333',
                                     border:       'none',
                                     borderRadius: '4px',
@@ -263,7 +263,7 @@ registerBlockType( metadata.name, {
                             </button>
                         ))}
                         <button onClick={addSlide}
-                            style={{ padding:'4px 10px', fontSize:'11px', background:'#e94560', color:'#fff', border:'none', borderRadius:'4px', cursor:'pointer' }}>
+                            style={{ padding:'4px 10px', fontSize:'11px', background: resolveColor( 'var(--color-accent)' ), color:'#fff', border:'none', borderRadius:'4px', cursor:'pointer' }}>
                             +
                         </button>
                     </div>
@@ -424,7 +424,7 @@ registerBlockType( metadata.name, {
                                 { slides.map( ( _, i ) => (
                                     <div key={i} style={{
                                         width: i === index ? '20px' : '8px', height:'8px',
-                                        borderRadius:'4px', background: i === index ? '#e94560' : 'rgba(255,255,255,0.4)',
+                                        borderRadius:'4px', background: i === index ? 'var(--color-accent)' : 'rgba(255,255,255,0.4)',
                                         transition:'width 0.3s ease', cursor:'pointer',
                                     }} onClick={ () => setActiveSlide(i) } />
                                 ))}

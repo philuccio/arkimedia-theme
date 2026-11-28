@@ -13,7 +13,7 @@ $marquee    = $attributes['marqueeText']    ?? '';
 $marquee_fs = $attributes['marqueeFontSize'] ?? 13;
 $bg_color   = $attributes['bgColor']        ?? '#0a0a0a';
 $text_color = $attributes['textColor']      ?? '#ffffff';
-$accent     = $attributes['accentColor']    ?? '#e94560';
+$accent     = $attributes['accentColor']    ?? 'var(--color-accent)';
 
 $cards = [];
 for ( $i = 1; $i <= 4; $i++ ) {

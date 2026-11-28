@@ -36,27 +36,6 @@
 /* ── 768px e sotto (md) ──────────────────────────────────── */
 @media ( max-width: 768px ) {
 
-    /* Navigation */
-    .nav__list {
-        display:         none;
-        position:        fixed;
-        inset:           var( --header-height ) 0 0;
-        background:      var( --color-bg );
-        flex-direction:  column;
-        align-items:     center;
-        justify-content: center;
-        gap:             var( --spacing-lg );
-        z-index:         999;
-    }
-
-    .nav__list.is-open {
-        display: flex;
-    }
-
-    .nav__toggle {
-        display: block;
-    }
-
     /* Hero */
     .ark-hero {
         min-height:  90vh;
@@ -189,15 +168,6 @@
     /* Typography scale */
     :root {
         --font-size-base: 15px;
-    }
-
-    /* Nav */
-    .nav__list {
-        gap: var( --spacing-md );
-    }
-
-    .nav__list a {
-        font-size: 1.125rem;
     }
 
     /* Hero */

@@ -16,7 +16,7 @@
         "layout":      { "type": "string",  "default": "full" },
         "bgColor":     { "type": "string",  "default": "#0a0a0a" },
         "textColor":   { "type": "string",  "default": "#ffffff" },
-        "accentColor": { "type": "string",  "default": "#e94560" },
+        "accentColor": { "type": "string",  "default": "var(--color-accent)" },
         "panelTitle":  { "type": "string",  "default": "Dove siamo" },
         "panelText":   { "type": "string",  "default": "" },
         "address":     { "type": "string",  "default": "" },

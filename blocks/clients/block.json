@@ -9,7 +9,7 @@
     "attributes": {
         "align":       { "type": "string", "default": "full" },
         "eyebrow":     { "type": "string", "default": "TRUSTED BY" },
-        "bgColor":     { "type": "string", "default": "#1a1a2e" },
+        "bgColor":     { "type": "string", "default": "var(--color-primary)" },
         "logoColor":   { "type": "string", "default": "#ffffff" },
         "logoSize":    { "type": "number", "default": 160 },
         "autoScroll":  { "type": "boolean", "default": false },

@@ -54,7 +54,7 @@
         },
         "bgColor": {
             "type": "string",
-            "default": "#1a1a2e"
+            "default": "var(--color-primary)"
         },
         "gradientType": {
             "type": "string",
@@ -66,11 +66,11 @@
         },
         "gradientColor1": {
             "type": "string",
-            "default": "#1a1a2e"
+            "default": "var(--color-primary)"
         },
         "gradientColor2": {
             "type": "string",
-            "default": "#e94560"
+            "default": "var(--color-accent)"
         },
         "overlayColor": {
             "type": "string",

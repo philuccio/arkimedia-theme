@@ -14,7 +14,7 @@
         "marqueeFontSize":{ "type": "number",  "default": 13 },
         "bgColor":        { "type": "string",  "default": "#0a0a0a" },
         "textColor":      { "type": "string",  "default": "#ffffff" },
-        "accentColor":    { "type": "string",  "default": "#e94560" },
+        "accentColor":    { "type": "string",  "default": "var(--color-accent)" },
         "card1Title":     { "type": "string",  "default": "Poster 6x3" },
         "card1Text":      { "type": "string",  "default": "" },
         "card1MediaUrl":  { "type": "string",  "default": "" },

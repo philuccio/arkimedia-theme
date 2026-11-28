@@ -141,7 +141,7 @@
         },
         "accentColor": {
             "type": "string",
-            "default": ""
+            "default": "var(--color-accent)"
         }
     },
     "render": "file:./render.php",

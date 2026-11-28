@@ -8,7 +8,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 $eyebrow      = $attributes['eyebrow']     ?? 'TRUSTED BY';
-$bg_color     = $attributes['bgColor']     ?? '#1a1a2e';
+$bg_color     = $attributes['bgColor']     ?? 'var(--color-primary)';
 $logo_color   = $attributes['logoColor']   ?? '#ffffff';
 $logo_size    = $attributes['logoSize']    ?? 160;
 $auto_scroll  = $attributes['autoScroll']  ?? false;

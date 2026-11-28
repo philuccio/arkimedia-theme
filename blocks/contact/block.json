@@ -13,7 +13,7 @@
         "intro":           { "type": "string",  "default": "Siamo sempre aperti a nuove collaborazioni e progetti ambiziosi." },
         "bgColor":         { "type": "string",  "default": "#0a0a0a" },
         "textColor":       { "type": "string",  "default": "#ffffff" },
-        "accentColor":     { "type": "string",  "default": "#e94560" },
+        "accentColor":     { "type": "string",  "default": "var(--color-accent)" },
         "inputBg":         { "type": "string",  "default": "rgba(255,255,255,0.05)" },
         "inputBorder":     { "type": "string",  "default": "rgba(255,255,255,0.15)" },
         "iconColor":       { "type": "string",  "default": "accent" },

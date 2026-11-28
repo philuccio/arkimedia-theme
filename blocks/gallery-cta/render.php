@@ -14,8 +14,8 @@ $cta_label    = $attributes['ctaLabel']     ?? 'GET IN TOUCH';
 $cta_url      = $attributes['ctaUrl']       ?? '#';
 $bg_color     = $attributes['bgColor']      ?? '#0a0a0a';
 $text_color   = $attributes['textColor']    ?? '#ffffff';
-$accent       = $attributes['accentColor']  ?? '#e94560';
-$divider      = $attributes['dividerColor'] ?? '#e94560';
+$accent       = $attributes['accentColor']  ?? 'var(--color-accent)';
+$divider      = $attributes['dividerColor'] ?? 'var(--color-accent)';
 $images       = $attributes['images']       ?? [];
 
 $images       = array_values( array_filter( $images, fn( $img ) => ! empty( $img['mediaUrl'] ) ) );

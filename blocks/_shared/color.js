@@ -9,7 +9,6 @@
  * import { ArkColorPicker as ColorPicker } from '../_shared/color'
  */
 import { ColorPicker, Button, Tooltip } from '@wordpress/components'
-import { registerBlockVariation } from '@wordpress/blocks'
 
 const VAR_RE = /^var\(\s*--color-([a-z0-9-]+)\s*\)$/
 
@@ -71,18 +70,4 @@ export function ArkColorPicker( { color, onChange, ...rest } ) {
             <ColorPicker color={ resolveColor( color ) } onChange={ onChange } { ...rest } />
         </div>
     )
-}
-
-/**
- * Colori di partenza per i blocchi nuovi (es. bottone sull'accent).
- * Usa una variante predefinita: vale per i blocchi inseriti da ora in poi,
- * quelli già nelle pagine non cambiano.
- */
-export function registerColorDefaults( blockName, attributes ) {
-    registerBlockVariation( blockName, {
-        name:       'ark-default-colors',
-        isDefault:  true,
-        scope:      [ 'inserter' ],
-        attributes,
-    } )
 }

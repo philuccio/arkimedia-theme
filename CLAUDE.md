@@ -69,7 +69,7 @@ Import necessari: `import { useState, useEffect, useCallback, useRef } from '@wo
 ### Colori — sempre il selettore condiviso
 `import { ArkColorPicker as ColorPicker, registerColorDefaults } from '../_shared/color'` (mai `ColorPicker` diretto da `@wordpress/components`).
 - Mostra i pallini di Personalizza → Colori; un pallino salva `var(--color-<slug>)` (colore collegato), il selettore libero salva il valore esatto.
-- Colori d'accento di partenza per i blocchi nuovi: `registerColorDefaults( 'arkimedia/x', { attr: 'var(--color-accent)' } )` in fondo a `index.js`. Non cambiare i default di `block.json`: cambierebbero anche i blocchi già nelle pagine.
+- Colori di partenza: in `block.json` usare `var(--color-accent)` / `var(--color-primary)` ecc., mai esadecimali dei colori del tema; nel `render.php` lo stesso valore come riserva (`?? 'var(--color-accent)'`).
 - Elenco colori unico: `inc/colors.php` (`ark_color_palette()`).
 
 ---

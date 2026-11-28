@@ -5,7 +5,7 @@ import {
     __experimentalToggleGroupControl as ToggleGroupControl,
     __experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components'
-import { ArkColorPicker as ColorPicker, registerColorDefaults } from '../_shared/color'
+import { ArkColorPicker as ColorPicker } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import { useState, useEffect, useCallback, useRef } from '@wordpress/element'
 import { MarqueePreview, SeparatorControl, FontControl, ItemsControl, SEPARATOR_SIZES } from '../marquee/preview'
@@ -299,7 +299,6 @@ registerBlockType( metadata.name, {
                         { __('Colore accent (eyebrow)','arkimedia') }
                     </p>
                     <ColorPicker color={accentColor} onChange={ val => setAttributes({ accentColor: val }) } />
-                    { accentColor && <Button onClick={ () => setAttributes({ accentColor:'' }) } variant="tertiary">{ __('Usa accent del tema','arkimedia') }</Button> }
                 </PanelBody>
             </>
         )
@@ -402,6 +401,3 @@ registerBlockType( metadata.name, {
 
     save: () => null,
 })
-
-// Blocchi nuovi: colori d'accento collegati a Personalizza → Colori
-registerColorDefaults( 'arkimedia/services', { accentColor: 'var(--color-accent)' } )
