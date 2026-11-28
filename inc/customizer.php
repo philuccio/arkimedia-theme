@@ -76,7 +76,7 @@ function ark_customizer( WP_Customize_Manager $wp_customize ): void {
         'description' => __( 'Solo con il menu hamburger su desktop: la foto prende lo spazio restante.', 'arkimedia' ),
         'section'     => 'ark_header',
         'type'        => 'range',
-        'input_attrs' => [ 'min' => 40, 'max' => 70, 'step' => 5 ],
+        'input_attrs' => [ 'min' => 40, 'max' => 70, 'step' => 5, 'data-unit' => '%' ],
     ] );
 
     // ── SEZIONE: Tipografia ──────────────────────────────────────────────
@@ -121,7 +121,7 @@ function ark_customizer( WP_Customize_Manager $wp_customize ): void {
         'label'       => __( 'Dimensione testo base (px)', 'arkimedia' ),
         'section'     => 'ark_typography',
         'type'        => 'range',
-        'input_attrs' => [ 'min' => 14, 'max' => 20, 'step' => 1 ],
+        'input_attrs' => [ 'min' => 14, 'max' => 20, 'step' => 1, 'data-unit' => 'px' ],
     ] );
 
     $wp_customize->add_setting( 'ark_font_weight_heading', [
@@ -153,7 +153,7 @@ function ark_customizer( WP_Customize_Manager $wp_customize ): void {
         'label'       => __( 'Interlinea testo corpo', 'arkimedia' ),
         'section'     => 'ark_typography',
         'type'        => 'range',
-        'input_attrs' => [ 'min' => '1.2', 'max' => '2.0', 'step' => '0.1' ],
+        'input_attrs' => [ 'min' => '1.2', 'max' => '2.0', 'step' => '0.1', 'data-unit' => '' ],
     ] );
 
     // ════════════════════════════════════════════════════════════════════
@@ -265,6 +265,27 @@ function ark_customizer_preview_js(): void {
     );
 }
 add_action( 'customize_preview_init', 'ark_customizer_preview_js' );
+
+/**
+ * Pannello Personalizza: mostra i numeri sugli slider del tema
+ * (valore attuale accanto alla barra, minimo e massimo sotto).
+ */
+function ark_customizer_controls_js(): void {
+    wp_enqueue_script(
+        'arkimedia-customizer-controls',
+        ARK_URI . '/assets/js/customizer-controls.js',
+        [ 'customize-controls' ],
+        ARK_VERSION,
+        true
+    );
+    wp_add_inline_style( 'customize-controls', '
+        .ark-range { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; }
+        .ark-range input[type=range] { width: 100%; margin: 0; }
+        .ark-range__value { min-width: 3.2em; padding: 2px 6px; border: 1px solid #8c8f94; border-radius: 3px; background: #fff; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+        .ark-range__limits { display: flex; justify-content: space-between; margin-top: 2px; font-size: 11px; color: #646970; font-variant-numeric: tabular-nums; }
+    ' );
+}
+add_action( 'customize_controls_enqueue_scripts', 'ark_customizer_controls_js' );
 
 // ── Animazioni globali ────────────────────────────────────────────────────────
 function ark_register_animations_customizer( WP_Customize_Manager $wp_customize ): void {
