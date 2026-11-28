@@ -1,6 +1,6 @@
 # Menu hamburger fullscreen anche su desktop — design
 
-Data: 2026-11-28 · Tema Arkimedia (base 2.2.0) · Anteprima approvata: `_anteprima-menu.html` (usa e getta, non va nel tema né nel commit)
+Data: 2026-11-28 · Tema Arkimedia · Rilascio: dentro la **2.2.0** (deciso dall'utente) · Approvato · Anteprima approvata: `_anteprima-menu.html` (usa e getta, non va nel tema né nel commit)
 
 ## Perché
 
@@ -73,7 +73,7 @@ Nel menu principale c'è la voce bandiera di Polylang (`.pll-parent-menu-item` c
 - Apertura: cerchio che si allarga dall'hamburger (`clip-path`), pannello foto che entra da destra, voci che salgono una alla volta, logo/fondo/X in dissolvenza.
 - Chiusura: inverso, più rapida.
 - Con `prefers-reduced-motion: reduce`: apertura/chiusura senza animazioni.
-- **Mobile:** oggi l'animazione a cerchio è scritta nel CSS ma non parte (il menu compare di colpo). Le applico la stessa apertura a cerchio + voci in sequenza, impaginazione invariata. *Scelta mia — dimmi se preferisci lasciare il mobile proprio identico.*
+- **Mobile:** oggi l'animazione a cerchio è scritta nel CSS ma non parte (il menu compare di colpo). Le applico la stessa apertura a cerchio + voci in sequenza, impaginazione invariata. Confermato dall'utente.
 
 ### Comportamento comune (mobile e desktop)
 
