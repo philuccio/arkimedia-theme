@@ -116,6 +116,8 @@ header.php
 
 **Regola menu**: `menu.js` deve avere un solo `DOMContentLoaded`. Non usare `cat >>` per aggiungere codice.
 
+**Menu desktop** (Personalizza → Identità visiva → Header, `inc/menu-desktop.php`): "Classico" (default) o "Hamburger a tutto schermo". Con hamburger il body ha `ark-menu-desktop-hamburger`; da 1025px l'overlay diventa griglia voci (`--ark-menu-split`, default 55%) + `.ark-menu__media` con la foto in evidenza della voce (`data-ark-img` sui link, rosso Accent se manca); 769–1024px usa l'impaginazione mobile. Animazioni in `menu.js` (cerchio su `.ark-menu__bg`), Lenis raggiungibile come `window.arkLenis`.
+
 ---
 
 ## Animazioni

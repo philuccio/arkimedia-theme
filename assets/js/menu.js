@@ -158,7 +158,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
         if ( media && isDesktopLayout() ) {
             timeline.fromTo( media, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.8, ease: 'power3.out' }, 0.35 )
         }
-        timeline.fromTo( voci(), { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07 }, 0.45 )
+        timeline.fromTo( voci(), { yPercent: 110, opacity: 1 }, { yPercent: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07 }, 0.45 )
         timeline.fromTo( fadeEls(), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.7 )
     }
 
