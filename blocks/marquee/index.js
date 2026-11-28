@@ -1,10 +1,11 @@
 import { registerBlockType } from '@wordpress/blocks'
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor'
 import {
-    PanelBody, ToggleControl, RangeControl, ColorPicker, Button, TabPanel,
+    PanelBody, ToggleControl, RangeControl, Button, TabPanel,
     __experimentalToggleGroupControl as ToggleGroupControl,
     __experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components'
+import { ArkColorPicker as ColorPicker } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import { useState, useEffect, useCallback, useRef } from '@wordpress/element'
 import { MarqueePreview, SeparatorControl, FontControl, ItemsControl, SEPARATOR_SIZES } from './preview'

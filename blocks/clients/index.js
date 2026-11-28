@@ -1,6 +1,7 @@
 import { registerBlockType } from '@wordpress/blocks'
 import { useBlockProps, InspectorControls, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor'
-import { PanelBody, TextControl, RangeControl, ToggleControl, Button, ColorPicker, TabPanel } from '@wordpress/components'
+import { PanelBody, TextControl, RangeControl, ToggleControl, Button, TabPanel } from '@wordpress/components'
+import { ArkColorPicker as ColorPicker } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import { useState, useEffect, useCallback, useRef } from '@wordpress/element'
 import metadata from './block.json'

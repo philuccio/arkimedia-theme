@@ -2,7 +2,7 @@
 Sviluppo del tema WordPress premium Arkimedia per agenzia OOH (Out-of-Home advertising).
 Stack: PHP 8.1+, WordPress 6.4+, GSAP 3.12.5, Lenis, Swiper 11, Fancybox 5, Vanilla CSS con custom properties.
 Ambiente: LocalWP (arkimediatest.local) → produzione (www.arkimedia.org). Repository: github.com/philuccio/arkimedia-theme.
-Versione stabile (tag): v2.0.2-stable · Versione corrente del tema (`style.css`): 2.1.45
+Versione stabile (tag): v2.0.2-stable · Versione corrente del tema (`style.css`): 2.2.0
 
 ---
 
@@ -65,6 +65,12 @@ const openMediaFrame = ( index ) => {
 }
 ```
 Import necessari: `import { useState, useEffect, useCallback, useRef } from '@wordpress/element'`
+
+### Colori — sempre il selettore condiviso
+`import { ArkColorPicker as ColorPicker, registerColorDefaults } from '../_shared/color'` (mai `ColorPicker` diretto da `@wordpress/components`).
+- Mostra i pallini di Personalizza → Colori; un pallino salva `var(--color-<slug>)` (colore collegato), il selettore libero salva il valore esatto.
+- Colori d'accento di partenza per i blocchi nuovi: `registerColorDefaults( 'arkimedia/x', { attr: 'var(--color-accent)' } )` in fondo a `index.js`. Non cambiare i default di `block.json`: cambierebbero anche i blocchi già nelle pagine.
+- Elenco colori unico: `inc/colors.php` (`ark_color_palette()`).
 
 ---
 

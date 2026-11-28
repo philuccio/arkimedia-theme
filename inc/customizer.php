@@ -24,16 +24,11 @@ function ark_customizer( WP_Customize_Manager $wp_customize ): void {
         'priority' => 10,
     ] );
 
-    $color_settings = [
-        'ark_color_primary'    => [ __( 'Colore primario',           'arkimedia' ), '#1a1a2e' ],
-        'ark_color_accent'     => [ __( 'Colore accent',             'arkimedia' ), '#e94560' ],
-        'ark_color_text'       => [ __( 'Colore testo',              'arkimedia' ), '#1a1a1a' ],
-        'ark_color_text_light' => [ __( 'Colore testo secondario',   'arkimedia' ), '#555555' ],
-        'ark_color_bg'         => [ __( 'Colore sfondo',             'arkimedia' ), '#ffffff' ],
-        'ark_color_bg_alt'     => [ __( 'Colore sfondo alternativo', 'arkimedia' ), '#f5f5f5' ],
-        'ark_color_border'     => [ __( 'Colore bordi',              'arkimedia' ), '#e5e5e5' ],
-        'ark_color_footer_bg'  => [ __( 'Colore sfondo footer', 'arkimedia' ), '#0a0a0a' ],
-    ];
+    $color_settings = [];
+    foreach ( ark_color_palette() as [ $setting, $label, $default ] ) {
+        /* translators: %s: nome del colore */
+        $color_settings[ $setting ] = [ sprintf( __( 'Colore %s', 'arkimedia' ), strtolower( $label ) ), $default ];
+    }
 
     foreach ( $color_settings as $id => [ $label, $default ] ) {
         $wp_customize->add_setting( $id, [

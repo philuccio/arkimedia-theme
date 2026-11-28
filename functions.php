@@ -19,7 +19,13 @@ function ark_setup(): void {
 
     add_theme_support( 'title-tag' );
     add_theme_support( 'post-thumbnails' );
-    add_theme_support( 'custom-logo' );
+    // Logo libero nelle proporzioni: niente ritaglio obbligatorio (serve anche per gli SVG).
+    add_theme_support( 'custom-logo', [
+        'width'       => 400,
+        'height'      => 110,
+        'flex-width'  => true,
+        'flex-height' => true,
+    ] );
     add_theme_support( 'html5', [
         'search-form',
         'comment-form',
@@ -187,6 +193,8 @@ $ark_includes = [
     '/inc/shortcodes.php',
     '/inc/cpt-portfolio.php',
     '/inc/meta-portfolio.php',
+    '/inc/colors.php',
+    '/inc/svg-support.php',
     '/inc/customizer.php',
     '/inc/custom-css.php',
     '/inc/contact-form.php',

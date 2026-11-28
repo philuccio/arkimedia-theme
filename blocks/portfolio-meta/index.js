@@ -1,6 +1,7 @@
 import { registerBlockType } from '@wordpress/blocks'
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor'
-import { PanelBody, TextControl, ToggleControl, ColorPicker } from '@wordpress/components'
+import { PanelBody, TextControl, ToggleControl } from '@wordpress/components'
+import { ArkColorPicker as ColorPicker } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import metadata from './block.json'
 

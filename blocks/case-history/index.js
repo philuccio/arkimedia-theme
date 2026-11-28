@@ -4,10 +4,11 @@ import {
     InspectorControls, MediaUpload, MediaUploadCheck,
 } from '@wordpress/block-editor'
 import {
-    PanelBody, ToggleControl, RangeControl, SelectControl, Button, ColorPicker, TabPanel,
+    PanelBody, ToggleControl, RangeControl, SelectControl, Button, TabPanel,
     __experimentalToggleGroupControl as ToggleGroupControl,
     __experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components'
+import { ArkColorPicker as ColorPicker } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import { useState, useEffect, useCallback, useRef } from '@wordpress/element'
 import metadata from './block.json'

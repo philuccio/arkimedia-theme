@@ -2,10 +2,11 @@ import { registerBlockType } from '@wordpress/blocks'
 import { useBlockProps, InspectorControls, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor'
 import {
     PanelBody, TextControl, TextareaControl, SelectControl,
-    RangeControl, ToggleControl, Button, ColorPicker, TabPanel,
+    RangeControl, ToggleControl, Button, TabPanel,
     __experimentalToggleGroupControl as ToggleGroupControl,
     __experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components'
+import { ArkColorPicker as ColorPicker, registerColorDefaults } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import { useState, useEffect, useCallback, useRef } from '@wordpress/element'
 import { safeHTML } from '@wordpress/dom'
@@ -434,3 +435,6 @@ registerBlockType( metadata.name, {
 
     save: () => null,
 })
+
+// Blocchi nuovi: colori d'accento collegati a Personalizza → Colori
+registerColorDefaults( 'arkimedia/hero', { eyebrowColor: 'var(--color-accent)', ctaBgColor: 'var(--color-accent)', gradientColor2: 'var(--color-accent)' } )

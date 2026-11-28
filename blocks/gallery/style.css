@@ -162,7 +162,7 @@
 .ark-gallery {
     --ark-gallery-text:   rgba( 255, 255, 255, 0.85 );
     --ark-gallery-border: rgba( 255, 255, 255, 0.3 );
-    --ark-gallery-accent: #e00000;
+    --ark-gallery-accent: var( --color-accent, #e00000 );
 }
 
 .ark-gallery__filter {

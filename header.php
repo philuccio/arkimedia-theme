@@ -45,7 +45,7 @@
             if ( $custom_logo_id ) :
             ?>
                 <div class="ark-menu__logo">
-                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+                    <a href="<?php echo esc_url( ark_logo_url() ); ?>">
                         <?php echo wp_get_attachment_image( $custom_logo_id, 'full', false, [ 'class' => 'ark-menu__logo-img' ] ); ?>
                     </a>
                 </div>

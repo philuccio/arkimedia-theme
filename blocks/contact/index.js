@@ -2,8 +2,9 @@ import { registerBlockType } from '@wordpress/blocks'
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor'
 import {
     PanelBody, TextControl, TextareaControl, ToggleControl,
-    SelectControl, Button, ColorPicker, TabPanel,
+    SelectControl, Button, TabPanel,
 } from '@wordpress/components'
+import { ArkColorPicker as ColorPicker, registerColorDefaults } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import { useState, useEffect } from '@wordpress/element'
 import { useSelect } from '@wordpress/data'
@@ -435,3 +436,6 @@ registerBlockType( metadata.name, {
 
     save: () => null,
 })
+
+// Blocchi nuovi: colori d'accento collegati a Personalizza → Colori
+registerColorDefaults( 'arkimedia/contact', { accentColor: 'var(--color-accent)' } )

@@ -14,26 +14,11 @@ function ark_output_custom_css(): void {
     $font_weight_heading = get_theme_mod( 'ark_font_weight_heading', '700' );
     $line_height_body    = get_theme_mod( 'ark_line_height_body',    '1.6' );
 
-    $color_primary    = get_theme_mod( 'ark_color_primary',    '#1a1a2e' );
-    $color_accent     = get_theme_mod( 'ark_color_accent',     '#e94560' );
-    $color_text       = get_theme_mod( 'ark_color_text',       '#1a1a1a' );
-    $color_text_light = get_theme_mod( 'ark_color_text_light', '#555555' );
-    $color_bg         = get_theme_mod( 'ark_color_bg',         '#ffffff' );
-    $color_bg_alt     = get_theme_mod( 'ark_color_bg_alt',     '#f5f5f5' );
-    $color_border     = get_theme_mod( 'ark_color_border',     '#e5e5e5' );
-    $color_footer_bg  = get_theme_mod( 'ark_color_footer_bg',  '#1a1a2e' );
 
     ?>
     <style id="arkimedia-custom-props">
+    <?php echo ark_color_props_css(); // phpcs:ignore -- valori esadecimali già sanificati ?>
     :root {
-        --color-primary:     <?php echo esc_attr( $color_primary ); ?>;
-        --color-accent:      <?php echo esc_attr( $color_accent ); ?>;
-        --color-text:        <?php echo esc_attr( $color_text ); ?>;
-        --color-text-light:  <?php echo esc_attr( $color_text_light ); ?>;
-        --color-bg:          <?php echo esc_attr( $color_bg ); ?>;
-        --color-bg-alt:      <?php echo esc_attr( $color_bg_alt ); ?>;
-        --color-border:      <?php echo esc_attr( $color_border ); ?>;
-        --color-footer-bg:   <?php echo esc_attr( $color_footer_bg ); ?>;
         --font-heading:      '<?php echo esc_attr( $font_heading ); ?>', system-ui, sans-serif;
         --font-base:         '<?php echo esc_attr( $font_body ); ?>', system-ui, sans-serif;
         --font-size-base:    <?php echo absint( $font_size_base ); ?>px;
@@ -118,7 +103,7 @@ add_action( 'enqueue_block_assets', 'ark_enqueue_google_fonts' );
 
 // ── Footer background dinamico ────────────────────────────────────────────────
 function ark_footer_dynamic_css(): void {
-    $footer_bg = get_theme_mod( 'ark_color_footer_bg', '#0a0a0a' );
+    $footer_bg = ark_color_values()['footer-bg'];
     echo '<style id="arkimedia-footer-bg">.site-footer { background: ' . esc_attr( $footer_bg ) . ' !important; }</style>';
 }
 add_action( 'wp_head', 'ark_footer_dynamic_css', 99 );

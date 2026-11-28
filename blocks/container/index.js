@@ -10,10 +10,11 @@ import {
 } from '@wordpress/block-editor'
 import {
     PanelBody, SelectControl, RangeControl, ToggleControl,
-    TextControl, Button, ColorPicker,
+    TextControl, Button,
     __experimentalToggleGroupControl as ToggleGroupControl,
     __experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components'
+import { ArkColorPicker as ColorPicker, registerColorDefaults } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import metadata from './block.json'
 
@@ -500,3 +501,6 @@ registerBlockType( metadata.name, {
         return <InnerBlocks.Content />
     },
 })
+
+// Blocchi nuovi: colori d'accento collegati a Personalizza → Colori
+registerColorDefaults( 'arkimedia/container', { gradientColor2: 'var(--color-accent)' } )

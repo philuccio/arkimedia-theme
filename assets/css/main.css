@@ -1977,3 +1977,9 @@ body {
     color:   var( --color-accent, #e94560 );
 }
 
+/* ── Logo (anche SVG): mai deformato quando tocca la larghezza massima ── */
+.header__logo,
+.ark-menu__logo-img {
+    object-fit:      contain;
+    object-position: left center;
+}

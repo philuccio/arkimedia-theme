@@ -1,6 +1,7 @@
 import { registerBlockType } from '@wordpress/blocks'
 import { useBlockProps, InspectorControls, MediaUpload, MediaUploadCheck, RichText } from '@wordpress/block-editor'
-import { PanelBody, TextControl, Button, ColorPicker, TabPanel } from '@wordpress/components'
+import { PanelBody, TextControl, Button, TabPanel } from '@wordpress/components'
+import { ArkColorPicker as ColorPicker, registerColorDefaults } from '../_shared/color'
 import { __ } from '@wordpress/i18n'
 import { useState, useEffect, useCallback } from '@wordpress/element'
 import metadata from './block.json'
@@ -252,3 +253,6 @@ registerBlockType( metadata.name, {
 
     save: () => null,
 })
+
+// Blocchi nuovi: colori d'accento collegati a Personalizza → Colori
+registerColorDefaults( 'arkimedia/gallery-cta', { accentColor: 'var(--color-accent)', dividerColor: 'var(--color-accent)' } )
