@@ -25,6 +25,7 @@ function initLenis() {
         wheelMultiplier: 1,
         touchMultiplier: 1,
     })
+    window.arkLenis = lenis   // usato da menu.js per fermare lo scroll a menu aperto
 
     function raf( time ) {
         lenis.raf( time )

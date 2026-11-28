@@ -18,6 +18,7 @@
     <!-- Menu fullscreen overlay -->
     <div id="ark-menu-overlay" class="ark-menu" aria-hidden="true"
          data-ark-current-img="<?php echo esc_url( is_singular() ? ark_menu_image_url( get_queried_object_id() ) : '' ); ?>">
+        <div class="ark-menu__bg" aria-hidden="true"></div>
         <div class="ark-menu__inner">
 
             <!-- Tasto chiusura -->
