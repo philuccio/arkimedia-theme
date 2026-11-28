@@ -65,7 +65,13 @@
                 ?>
             </div>
 
+            <!-- Lingue (menu desktop a tutto schermo: riempito da menu.js) -->
+            <div class="ark-menu__langs"></div>
+
         </div>
+
+        <!-- Foto della pagina (menu desktop a tutto schermo) -->
+        <div class="ark-menu__media" aria-hidden="true"></div>
     </div>
 
     <header id="masthead" class="site-header">

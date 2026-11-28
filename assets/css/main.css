@@ -322,6 +322,13 @@ ol {
     }
 }
 
+/* Modalità "Hamburger" (Personalizza → Header): niente voci in alto anche su desktop */
+@media ( min-width: 769px ) {
+    body.ark-menu-desktop-hamburger #site-navigation {
+        display: none !important;
+    }
+}
+
 /* ── Site Content ────────────────────────────────────────── */
 .site-content {
     padding-top: var( --header-height );
@@ -1276,13 +1283,13 @@ body.admin-bar {
     transition:    none; /* gestito da GSAP */
 }
 
-/* Desktop: niente hamburger né menu fullscreen */
+/* Desktop: niente hamburger né menu fullscreen (salvo modalità "Hamburger" in Personalizza) */
 @media ( min-width: 769px ) {
-    .ark-hamburger {
+    body:not( .ark-menu-desktop-hamburger ) .ark-hamburger {
         display: none;
     }
 
-    .ark-menu {
+    body:not( .ark-menu-desktop-hamburger ) .ark-menu {
         display: none !important;
     }
 }
@@ -1309,7 +1316,7 @@ body.admin-bar {
     content:    '';
     position:   absolute;
     inset:      0;
-    background: #0a0a0a;
+    background: var( --color-footer-bg, #0a0a0a );
     clip-path:  circle( 0% at calc( 100% - 44px ) 44px );
     transition: none; /* gestito da GSAP */
     z-index:    -1;
@@ -1449,6 +1456,199 @@ body.admin-bar {
 .ark-menu__close:hover .ark-menu__close-line {
     background: var( --color-accent, #e94560 );
     transition: background 0.2s ease;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Menu fullscreen DESKTOP (modalità "Hamburger", da 1025px)
+   Voci a sinistra (--ark-menu-split), foto della pagina a destra,
+   rosso Accent se la pagina non ha foto. Tra 769 e 1024px resta
+   l'impaginazione mobile.
+   ══════════════════════════════════════════════════════════ */
+.ark-menu__media,
+.ark-menu__langs {
+    display: none;
+}
+
+.ark-menu__photo {
+    position:            absolute;
+    inset:               0;
+    background-size:     cover;
+    background-position: center;
+    opacity:             0;
+    transform:           scale( 1.06 );
+    transition:          opacity 0.6s ease, transform 1.2s cubic-bezier( 0.2, 0.7, 0.2, 1 );
+}
+
+.ark-menu__photo.is-visible {
+    opacity:   1;
+    transform: scale( 1 );
+}
+
+@media ( min-width: 1025px ) {
+    body.ark-menu-desktop-hamburger {
+        --ark-menu-pad: clamp( 1.5rem, 4vw, 4rem );
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu {
+        display:               grid;
+        grid-template-columns: var( --ark-menu-split, 55% ) 1fr;
+        align-items:           stretch;
+        justify-content:       stretch;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__inner {
+        display:               grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows:    80px minmax( 0, 1fr ) auto;
+        grid-template-areas:   "logo logo" "nav nav" "langs foot";
+        gap:                   0 2rem;
+        align-items:           stretch;
+        max-width:             none;
+        height:                100vh;
+        padding:               0 var( --ark-menu-pad ) 2.5rem !important;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__logo {
+        grid-area:  logo;
+        position:   static !important;
+        align-self: center;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__nav {
+        grid-area:      nav;
+        display:        flex;
+        flex-direction: column;
+        min-height:     0;
+        overflow-y:     auto;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list {
+        margin-block:  auto;   /* centrata, ma scorre dall'alto se è più alta */
+        counter-reset: menu-counter;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__langs {
+        grid-area:      langs;
+        display:        flex;
+        align-items:    center;
+        gap:            0.75rem;
+        font-size:      0.8125rem;
+        letter-spacing: 0.05em;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__footer {
+        grid-area:    foot;
+        position:     static !important;
+        justify-self: end;
+        align-self:   center;
+    }
+
+    /* Voci di primo livello: grandi, numerate */
+    body.ark-menu-desktop-hamburger .ark-menu__list li {
+        counter-increment: none;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list > li:not( .pll-parent-menu-item ) {
+        counter-increment: menu-counter;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list > .pll-parent-menu-item {
+        display: none;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list > li > a {
+        display:     flex;
+        align-items: baseline;
+        gap:         1.25rem;
+        font-size:   clamp( 2.5rem, 4.6vw, 4.75rem );
+        line-height: 1.08;
+        transition:  color 0.3s ease, opacity 0.3s ease;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list > li > a::before {
+        content:        counter( menu-counter, decimal-leading-zero );
+        font-size:      0.8125rem;
+        font-weight:    500;
+        letter-spacing: 0.1em;
+        color:          var( --color-accent );
+        transform:      translateY( -1.6em );
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list.is-hovering > li > a {
+        opacity: 0.3;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list > li.is-active > a,
+    body.ark-menu-desktop-hamburger .ark-menu__list > li.is-open > a {
+        opacity: 1;
+        color:   var( --color-accent );
+    }
+
+    /* Sottomenu sotto la voce, freccia accanto al testo */
+    body.ark-menu-desktop-hamburger .ark-menu__list > .menu-item-has-children:not( .pll-parent-menu-item ) {
+        display:               grid;
+        grid-template-columns: max-content max-content 1fr;
+        align-items:           center;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list > .menu-item-has-children > .sub-menu {
+        grid-column:  1 / -1;
+        padding-left: 3.45rem;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-submenu-toggle {
+        position:    static;
+        transform:   none;
+        margin-left: 1rem;
+        font-size:   1.75rem;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list .menu-item-has-children.is-open > .ark-submenu-toggle {
+        transform: rotate( 90deg );
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list .sub-menu li:first-child {
+        padding-top: 0.5rem;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list .sub-menu li:last-child {
+        padding-bottom: 0.75rem;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list .sub-menu a {
+        font-size: clamp( 1.1rem, 1.5vw, 1.5rem ) !important;
+        font-weight: 500 !important;
+        padding:   0.2rem 0 !important;
+        opacity:   0.55;
+        transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__list .sub-menu a.is-active {
+        opacity: 1;
+        color:   var( --color-accent );
+    }
+
+    /* Foto a tutta altezza; rosso Accent se manca */
+    body.ark-menu-desktop-hamburger .ark-menu__media {
+        display:    block;
+        position:   relative;
+        height:     100vh;
+        overflow:   hidden;
+        background: var( --color-accent );
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__close {
+        top:   18px !important;
+        right: calc( var( --ark-menu-pad ) - 8px ) !important;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__close-line {
+        box-shadow: 0 0 8px rgba( 0, 0, 0, 0.35 );
+    }
+
+    body.ark-menu-desktop-hamburger .ark-menu__close:hover .ark-menu__close-line {
+        background: #000000;
+    }
 }
 
 /* ── Fix overflow mobile ─────────────────────────────────── */
