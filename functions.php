@@ -194,6 +194,7 @@ $ark_includes = [
     '/inc/cpt-portfolio.php',
     '/inc/meta-portfolio.php',
     '/inc/colors.php',
+    '/inc/menu-desktop.php',
     '/inc/svg-support.php',
     '/inc/customizer.php',
     '/inc/custom-css.php',

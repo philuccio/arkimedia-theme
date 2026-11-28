@@ -60,4 +60,13 @@
         } )
     } )
 
+
+    // ── Menu desktop: proporzione colonne ─────────────────────────────────
+    wp.customize( 'ark_menu_split', ( value ) => {
+        value.bind( ( newVal ) => {
+            const style = document.getElementById( 'ark-menu-split' )
+            if ( style ) style.textContent = `:root{--ark-menu-split:${ parseInt( newVal, 10 ) }%;}`
+        } )
+    } )
+
 } )( jQuery )

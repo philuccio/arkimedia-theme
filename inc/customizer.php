@@ -44,6 +44,41 @@ function ark_customizer( WP_Customize_Manager $wp_customize ): void {
         );
     }
 
+    // ── SEZIONE: Header ──────────────────────────────────────────────────
+    $wp_customize->add_section( 'ark_header', [
+        'title'    => __( 'Header', 'arkimedia' ),
+        'panel'    => 'ark_identity',
+        'priority' => 15,
+    ] );
+
+    $wp_customize->add_setting( 'ark_menu_desktop', [
+        'default'           => 'classic',
+        'sanitize_callback' => fn( $v ) => in_array( $v, [ 'classic', 'hamburger' ], true ) ? $v : 'classic',
+        'transport'         => 'refresh',
+    ] );
+    $wp_customize->add_control( 'ark_menu_desktop', [
+        'label'   => __( 'Menu desktop', 'arkimedia' ),
+        'section' => 'ark_header',
+        'type'    => 'select',
+        'choices' => [
+            'classic'   => __( 'Classico (voci in alto)', 'arkimedia' ),
+            'hamburger' => __( 'Hamburger a tutto schermo', 'arkimedia' ),
+        ],
+    ] );
+
+    $wp_customize->add_setting( 'ark_menu_split', [
+        'default'           => 55,
+        'sanitize_callback' => fn( $v ) => max( 40, min( 70, absint( $v ) ) ),
+        'transport'         => 'postMessage',
+    ] );
+    $wp_customize->add_control( 'ark_menu_split', [
+        'label'       => __( 'Larghezza colonna voci (%)', 'arkimedia' ),
+        'description' => __( 'Solo con il menu hamburger su desktop: la foto prende lo spazio restante.', 'arkimedia' ),
+        'section'     => 'ark_header',
+        'type'        => 'range',
+        'input_attrs' => [ 'min' => 40, 'max' => 70, 'step' => 5 ],
+    ] );
+
     // ── SEZIONE: Tipografia ──────────────────────────────────────────────
     $wp_customize->add_section( 'ark_typography', [
         'title'    => __( 'Tipografia', 'arkimedia' ),
