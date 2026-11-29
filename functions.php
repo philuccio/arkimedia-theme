@@ -304,9 +304,41 @@ function ark_switcher_skip_splash( $url, $slug ) {
 }
 add_filter( 'pll_the_language_link', 'ark_switcher_skip_splash', 10, 2 );
 
+// ── Splash START: solo sulla pagina `start` e sulle sue traduzioni ───────────
+// front-page.php disegna la splash. WordPress lo userebbe per qualunque pagina
+// scelta come iniziale (Impostazioni → Lettura): se la pagina iniziale non è
+// START (es. la homepage), si usa il template normale della pagina.
+function ark_is_splash_page( int $page_id = 0 ): bool {
+    $page_id = $page_id ?: (int) get_queried_object_id();
+    if ( ! $page_id || 'page' !== get_post_type( $page_id ) ) return false;
+
+    $start = get_page_by_path( 'start' );
+    if ( ! $start ) return false;
+    if ( $page_id === (int) $start->ID ) return true;
+
+    if ( function_exists( 'pll_get_post_translations' ) ) {
+        $translations = array_map( 'intval', (array) pll_get_post_translations( $start->ID ) );
+        return in_array( $page_id, $translations, true );
+    }
+    return false;
+}
+
+// Pagina iniziale diversa da START → niente front-page.php (si passa a page.php
+// o al template scelto per la pagina).
+add_filter( 'frontpage_template', static fn( $template ) => ark_is_splash_page() ? $template : '' );
+
+// START aperta da un indirizzo che non è la pagina iniziale → splash comunque.
+add_filter( 'template_include', static function ( $template ) {
+    if ( is_page() && ! is_front_page() && ark_is_splash_page() ) {
+        $splash = locate_template( 'front-page.php' );
+        if ( $splash ) return $splash;
+    }
+    return $template;
+} );
+
 // ── Enqueue assets splash page ────────────────────────────────────────────────
 function ark_enqueue_splash_assets(): void {
-    if ( ! is_front_page() ) return;
+    if ( ! ark_is_splash_page() ) return;
 
     wp_enqueue_script(
         'arkimedia-splash',
