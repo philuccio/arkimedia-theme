@@ -118,6 +118,8 @@ header.php
 
 **Menu desktop** (Personalizza → Identità visiva → Header, `inc/menu-desktop.php`): "Classico" (default) o "Hamburger a tutto schermo". Con hamburger il body ha `ark-menu-desktop-hamburger`; da 1025px l'overlay diventa griglia voci (`--ark-menu-split`, default 55%) + `.ark-menu__media` con la foto in evidenza della voce (`data-ark-img` sui link, rosso Accent se manca); 769–1024px usa l'impaginazione mobile. Animazioni in `menu.js` (cerchio su `.ark-menu__bg`), Lenis raggiungibile come `window.arkLenis`.
 
+**Lingue nell'header** (`#ark-header-langs`, riempito da `menu.js` coi link Polylang del menu): visibili dove c'è l'hamburger — estese (IT · EN · ES) da 1025px in modalità Hamburger, a cascata fino a 1024px; nel menu hamburger la voce bandiera `.pll-parent-menu-item` è nascosta. Con menu Classico su desktop restano nel menu orizzontale.
+
 ---
 
 ## Animazioni

@@ -1294,6 +1294,137 @@ body.admin-bar {
     }
 }
 
+/* ── Lingue nell'header, accanto all'hamburger ───────────────
+   Visibili dove c'è l'hamburger: a cascata fino a 1024px,
+   estese da 1025px (modalità "Hamburger"). Riempite da menu.js. */
+.ark-header-langs[hidden] {
+    display: none !important;
+}
+
+.ark-header-langs {
+    position:     relative;
+    margin-left:  auto;
+    margin-right: 0.75rem;
+    flex-shrink:  0;
+    font-size:    0.8125rem;
+    font-weight:  600;
+    letter-spacing: 0.05em;
+}
+
+.ark-header-langs img {
+    display:    block;
+    width:      18px !important;
+    height:     12px !important;
+    object-fit: cover;
+}
+
+.ark-header-langs__toggle,
+.ark-header-langs__toggle > span:first-child,
+.ark-header-langs__list a {
+    display:     flex;
+    align-items: center;
+    gap:         0.4rem;
+}
+
+.ark-header-langs__toggle {
+    min-height: 44px;
+    padding:    0 0.25rem;
+    background: none;
+    border:     none;
+    color:      #ffffff;
+    font:       inherit;
+    letter-spacing: inherit;
+    cursor:     pointer;
+}
+
+.ark-header-langs__caret {
+    width:        6px;
+    height:       6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform:    translateY( -2px ) rotate( 45deg );
+    transition:   transform 0.2s ease;
+}
+
+.ark-header-langs.is-open .ark-header-langs__caret {
+    transform: translateY( 2px ) rotate( -135deg );
+}
+
+/* A cascata */
+.ark-header-langs__list {
+    display:       none;
+    position:      absolute;
+    top:           100%;
+    right:         0;
+    min-width:     100px;
+    padding:       0.5rem 0;
+    background:    var( --color-bg, #0a0a0a );
+    border:        1px solid rgba( 255, 255, 255, 0.1 );
+    border-radius: 4px;
+    box-shadow:    0 8px 24px rgba( 0, 0, 0, 0.3 );
+}
+
+.ark-header-langs.is-open .ark-header-langs__list {
+    display: block;
+}
+
+.ark-header-langs__list a {
+    padding:         0.6rem 1rem;
+    color:           #ffffff;
+    text-decoration: none;
+    transition:      color 0.2s ease;
+}
+
+.ark-header-langs__list a:hover,
+.ark-header-langs__list a.is-current {
+    color: var( --color-accent, #e94560 );
+}
+
+/* Desktop con menu classico: le lingue restano nel menu orizzontale */
+@media ( min-width: 769px ) {
+    body:not( .ark-menu-desktop-hamburger ) .ark-header-langs {
+        display: none !important;
+    }
+}
+
+/* Desktop con "Hamburger": estese, IT · EN · ES */
+@media ( min-width: 1025px ) {
+    body.ark-menu-desktop-hamburger .ark-header-langs {
+        margin-right: 1.5rem;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-header-langs__toggle {
+        display: none;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-header-langs__list {
+        display:       flex;
+        align-items:   center;
+        position:      static;
+        min-width:     0;
+        padding:       0;
+        background:    none;
+        border:        none;
+        box-shadow:    none;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-header-langs__list a {
+        padding: 0.5rem 0;
+    }
+
+    body.ark-menu-desktop-hamburger .ark-header-langs__list a + a::before {
+        content: '·';
+        margin:  0 0.6rem;
+        color:   #ffffff;
+        opacity: 0.5;
+    }
+}
+
+/* Nel menu hamburger la voce bandiera non serve più: le lingue sono nell'header */
+.ark-menu__list > .pll-parent-menu-item {
+    display: none !important;
+}
+
 /* ── Menu overlay fullscreen ─────────────────────────────── */
 .ark-menu {
     position:   fixed;

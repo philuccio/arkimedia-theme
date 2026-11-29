@@ -106,6 +106,15 @@
                 ?>
             </nav>
 
+            <!-- Lingue accanto all'hamburger (riempite da menu.js con i link Polylang del menu):
+                 estese su desktop in modalità "Hamburger", a cascata su tablet e mobile -->
+            <div class="ark-header-langs" id="ark-header-langs" hidden>
+                <button type="button" class="ark-header-langs__toggle" aria-expanded="false"
+                        aria-controls="ark-header-langs-list"
+                        aria-label="<?php esc_attr_e( 'Cambia lingua', 'arkimedia' ); ?>"></button>
+                <div class="ark-header-langs__list" id="ark-header-langs-list"></div>
+            </div>
+
             <!-- Hamburger -->
             <button class="ark-hamburger" id="ark-hamburger"
                     aria-controls="ark-menu-overlay"

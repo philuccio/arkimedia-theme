@@ -116,18 +116,66 @@ document.addEventListener( 'DOMContentLoaded', function() {
         })
     }
 
-    // ── Lingue (Polylang) in fondo, per il desktop ────────────────────────
-    if ( langs && list ) {
-        list.querySelectorAll( '.pll-parent-menu-item .lang-item > a' ).forEach( function( a ) {
-            const li   = a.parentElement
-            const code = ( ( li.className.match( /\blang-item-([a-z]{2,3})\b/ ) || [] )[ 1 ] || '' ).toUpperCase()
-            const link = document.createElement( 'a' )
-            link.href  = a.href
-            const flag = a.querySelector( 'img' )
-            if ( flag ) link.appendChild( flag.cloneNode( true ) )
-            link.appendChild( document.createTextNode( code ) )
-            if ( li.classList.contains( 'current-lang' ) ) link.classList.add( 'is-current' )
-            langs.appendChild( link )
+    // ── Lingue (Polylang): dai link della voce bandiera del menu ──────────
+    const languages = list ? Array.from( list.querySelectorAll( '.pll-parent-menu-item .lang-item > a' ) ).map( function( a ) {
+        const li = a.parentElement
+        return {
+            href:    a.href,
+            flag:    a.querySelector( 'img' ),
+            code:    ( ( li.className.match( /\blang-item-([a-z]{2,3})\b/ ) || [] )[ 1 ] || '' ).toUpperCase(),
+            current: li.classList.contains( 'current-lang' ),
+        }
+    }) : []
+
+    function langLink( lang, tag ) {
+        const el = document.createElement( tag || 'a' )
+        if ( ! tag ) {
+            el.href = lang.href
+            el.setAttribute( 'hreflang', lang.code.toLowerCase() )
+            if ( lang.current ) {
+                el.classList.add( 'is-current' )
+                el.setAttribute( 'aria-current', 'true' )
+            }
+        }
+        if ( lang.flag ) {
+            const img = lang.flag.cloneNode( true )
+            img.alt = ''
+            el.appendChild( img )
+        }
+        el.appendChild( document.createTextNode( lang.code ) )
+        return el
+    }
+
+    // In fondo al menu aperto (desktop)
+    if ( langs ) languages.forEach( function( lang ) { langs.appendChild( langLink( lang ) ) } )
+
+    // Nell'header accanto all'hamburger: estese su desktop, a cascata su tablet/mobile
+    const headerLangs  = document.getElementById( 'ark-header-langs' )
+    const headerToggle = headerLangs ? headerLangs.querySelector( '.ark-header-langs__toggle' ) : null
+    const headerList   = headerLangs ? headerLangs.querySelector( '.ark-header-langs__list' ) : null
+
+    function setHeaderLangs( open ) {
+        if ( ! headerLangs ) return
+        headerLangs.classList.toggle( 'is-open', open )
+        if ( headerToggle ) headerToggle.setAttribute( 'aria-expanded', String( open ) )
+    }
+
+    if ( headerLangs && headerToggle && headerList && languages.length ) {
+        const current = languages.find( function( l ) { return l.current } ) || languages[ 0 ]
+        headerToggle.appendChild( langLink( current, 'span' ) )
+        const caret = document.createElement( 'span' )
+        caret.className = 'ark-header-langs__caret'
+        caret.setAttribute( 'aria-hidden', 'true' )
+        headerToggle.appendChild( caret )
+        languages.forEach( function( lang ) { headerList.appendChild( langLink( lang ) ) } )
+        headerLangs.hidden = false
+
+        headerToggle.addEventListener( 'click', function( e ) {
+            e.stopPropagation()
+            setHeaderLangs( ! headerLangs.classList.contains( 'is-open' ) )
+        })
+        document.addEventListener( 'click', function( e ) {
+            if ( ! headerLangs.contains( e.target ) ) setHeaderLangs( false )
         })
     }
 
@@ -142,6 +190,7 @@ document.addEventListener( 'DOMContentLoaded', function() {
     }
 
     function openMenu() {
+        setHeaderLangs( false )
         overlay.classList.add( 'is-open' )
         overlay.setAttribute( 'aria-hidden', 'false' )
         if ( hamburger ) hamburger.setAttribute( 'aria-expanded', 'true' )
@@ -198,7 +247,12 @@ document.addEventListener( 'DOMContentLoaded', function() {
     })
 
     document.addEventListener( 'keydown', function( e ) {
-        if ( 'Escape' === e.key && overlay.classList.contains( 'is-open' ) ) closeMenu()
+        if ( 'Escape' !== e.key ) return
+        if ( headerLangs && headerLangs.classList.contains( 'is-open' ) ) {
+            setHeaderLangs( false )
+            if ( headerToggle ) headerToggle.focus()
+        }
+        if ( overlay.classList.contains( 'is-open' ) ) closeMenu()
     })
 
 })
